@@ -1,7 +1,7 @@
 # Reproducibility oracle — project plan
 
-Status: design decisions up to 25 Nov 2026. Package name: open (working name `reprokit`).
-Changed since: repository layout → see `decisions/0001-two-repositories.md`; verdict rule and coverage table (§3, §4, §12) → see `decisions/0004-sufficiency-rule-for-verdicts.md`; framing, checks and appendix (§1, §2, §4, §5.5, §6) → see `decisions/0010-coverage-checks-and-the-apa-gap.md`, which grounds the APA baseline in the Publication Manual (7th ed.) §3.7, §6.43, §6.44, §1.14 and JARS–Quant (Manual Table 3.1) for the tests and outcome descriptives; see `decisions/0018-jars-and-the-regression-apa-sets.md`; coverage model, the one coverage table, the appendix blocks and the v1 scope (§2, §4, §5.5, §6, §12, §13) → see `decisions/0013-coverage-is-apa-versus-sufficient-and-v1-scope.md`, which supersedes ADR 0010 points 1 and 5; the build step 5 handlers (one-way ANOVA, χ², factorial ANOVA; §4, §5.5, §13) → see `decisions/0015-oneway-anova-f-range-and-engine-extensions.md`, `decisions/0016-chi-squared-from-counts.md` and `decisions/0017-factorial-anova-effects-ss-type-and-exact-ranges.md`; the regression family (§4, §5.5, §13) → see `decisions/0020-regression-family-handlers-and-checks.md`.
+Status: design decisions up to 25 Nov 2026. Package name: `reprokit` (`decisions/0023`).
+Changed since: repository layout → see `decisions/0001-two-repositories.md`; verdict rule and coverage table (§3, §4, §12) → see `decisions/0004-sufficiency-rule-for-verdicts.md`; framing, checks and appendix (§1, §2, §4, §5.5, §6) → see `decisions/0010-coverage-checks-and-the-apa-gap.md`, which grounds the APA baseline in the Publication Manual (7th ed.) §3.7, §6.43, §6.44, §1.14 and JARS–Quant (Manual Table 3.1) for the tests and outcome descriptives; see `decisions/0018-jars-and-the-regression-apa-sets.md`; coverage model, the one coverage table, the appendix blocks and the v1 scope (§2, §4, §5.5, §6, §12, §13) → see `decisions/0013-coverage-is-apa-versus-sufficient-and-v1-scope.md`, which supersedes ADR 0010 points 1 and 5; the build step 5 handlers (one-way ANOVA, χ², factorial ANOVA; §4, §5.5, §13) → see `decisions/0015-oneway-anova-f-range-and-engine-extensions.md`, `decisions/0016-chi-squared-from-counts.md` and `decisions/0017-factorial-anova-effects-ss-type-and-exact-ranges.md`; the regression family (§4, §5.5, §13) → see `decisions/0020-regression-family-handlers-and-checks.md`; the v1 release (name, disclosure threshold and per-handler disclosure; §7, §15) → see `decisions/0023-v1-release-name-threshold-and-disclosure-per-handler.md`.
 
 ## 1. Purpose and framing
 
@@ -193,7 +193,7 @@ evaluates every equation whose inputs are present, and says how much of the resu
 ## 7. Disclosure check
 
 - Summary statistics are not automatically anonymous: small cells, min/max values, rare combinations and differencing (two releases differing by one case) can identify people.
-- Flag cells / groups / clusters below a threshold (default n < 5, configurable).
+- Flag cells / groups / clusters below a threshold (default n < 5, configurable). Per handler: χ² counts 0 < c < threshold, lm factor levels, groups and cells; handlers without groups rely on the general minimum n and say so (`decisions/0023`).
 - Describe the check as risk reduction, never as a guarantee of anonymity or legal compliance.
 - Applies to synthetic data too (rare combinations and outliers can be reproduced closely). Synthetic files are clearly labelled as fake.
 
@@ -263,7 +263,7 @@ Prior art to cite: statcheck (Nuijten & Epskamp), JATSdecoder `get.stats()` (Bö
 
 ## 15. Open decisions
 
-- Package name.
-- Default disclosure threshold (5? 10?).
+- ~~Package name~~ Decided: `reprokit`, v1 as 0.1.0 (`decisions/0023`).
+- ~~Default disclosure threshold (5? 10?)~~ Decided: 5 (`decisions/0023`).
 - ~~Which d convention is the default~~ Decided: none. The check tries every convention and reports which fit (`decisions/0014`); the appendix asks the author to declare it as a choice (`decisions/0010`, `decisions/0013`).
 - Exact class time available (shapes the scenario set).
