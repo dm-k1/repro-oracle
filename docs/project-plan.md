@@ -1,7 +1,7 @@
 # Reproducibility oracle — project plan
 
 Status: design decisions up to 25 Nov 2026. Package name: `reprokit` (`decisions/0023`).
-Changed since: repository layout → see `decisions/0001-two-repositories.md`; verdict rule and coverage table (§3, §4, §12) → see `decisions/0004-sufficiency-rule-for-verdicts.md`; framing, checks and appendix (§1, §2, §4, §5.5, §6) → see `decisions/0010-coverage-checks-and-the-apa-gap.md`, which grounds the APA baseline in the Publication Manual (7th ed.) §3.7, §6.43, §6.44, §1.14 and JARS–Quant (Manual Table 3.1) for the tests and outcome descriptives; see `decisions/0018-jars-and-the-regression-apa-sets.md`; coverage model, the one coverage table, the appendix blocks and the v1 scope (§2, §4, §5.5, §6, §12, §13) → see `decisions/0013-coverage-is-apa-versus-sufficient-and-v1-scope.md`, which supersedes ADR 0010 points 1 and 5; the build step 5 handlers (one-way ANOVA, χ², factorial ANOVA; §4, §5.5, §13) → see `decisions/0015-oneway-anova-f-range-and-engine-extensions.md`, `decisions/0016-chi-squared-from-counts.md` and `decisions/0017-factorial-anova-effects-ss-type-and-exact-ranges.md`; the regression family (§4, §5.5, §13) → see `decisions/0020-regression-family-handlers-and-checks.md`; the v1 release (name, disclosure threshold and per-handler disclosure; §7, §15) → see `decisions/0023-v1-release-name-threshold-and-disclosure-per-handler.md`; the `conventions()` accessor (§5.5) → see `decisions/0024-exported-conventions-accessor.md`; a labelled default SS type when sharing → see `decisions/0025-default-ss-type-on-the-share-side.md`; sharing from fitted results (§5.3) → see `decisions/0026-sharing-from-fitted-results.md`; the v1 API, one share verb and one check verb (§5.3, §5.5) → see `decisions/0027-one-share-verb-one-check-verb.md`; mediation from two models and the indirect effect checked for coherence (§5.3) → see `decisions/0028-mediation-from-two-models-and-indirect-coherence.md`; `reproduce()` internal (§5.5) → see `decisions/0029-reproduce-is-internal.md`; "what is lost" from the handler and an optional reason for not sharing (§1, §5.5) → see `decisions/0030-reprokit-states-what-is-lost.md`; §4 now points to the generated table.
+Changed since: repository layout → see `decisions/0001-two-repositories.md`; verdict rule and coverage table (§3, §4, §12) → see `decisions/0004-sufficiency-rule-for-verdicts.md`; framing, checks and appendix (§1, §2, §4, §5.5, §6) → see `decisions/0010-coverage-checks-and-the-apa-gap.md`, which grounds the APA baseline in the Publication Manual (7th ed.) §3.7, §6.43, §6.44, §1.14 and JARS–Quant (Manual Table 3.1) for the tests and outcome descriptives; see `decisions/0018-jars-and-the-regression-apa-sets.md`; coverage model, the one coverage table, the appendix blocks and the v1 scope (§2, §4, §5.5, §6, §12, §13) → see `decisions/0013-coverage-is-apa-versus-sufficient-and-v1-scope.md`, which supersedes ADR 0010 points 1 and 5; the build step 5 handlers (one-way ANOVA, χ², factorial ANOVA; §4, §5.5, §13) → see `decisions/0015-oneway-anova-f-range-and-engine-extensions.md`, `decisions/0016-chi-squared-from-counts.md` and `decisions/0017-factorial-anova-effects-ss-type-and-exact-ranges.md`; the regression family (§4, §5.5, §13) → see `decisions/0020-regression-family-handlers-and-checks.md`; the v1 release (name, disclosure threshold and per-handler disclosure; §7, §15) → see `decisions/0023-v1-release-name-threshold-and-disclosure-per-handler.md`; the `conventions()` accessor (§5.5) → see `decisions/0024-exported-conventions-accessor.md`; a labelled default SS type when sharing → see `decisions/0025-default-ss-type-on-the-share-side.md`; sharing from fitted results (§5.3) → see `decisions/0026-sharing-from-fitted-results.md`; the v1 API, one share verb and one check verb (§5.3, §5.5) → see `decisions/0027-one-share-verb-one-check-verb.md`; mediation from two models and the indirect effect checked for coherence (§5.3) → see `decisions/0028-mediation-from-two-models-and-indirect-coherence.md`; `reproduce()` internal (§5.5) → see `decisions/0029-reproduce-is-internal.md`; "what is lost" from the handler and an optional reason for not sharing (§1, §5.5) → see `decisions/0030-reprokit-states-what-is-lost.md`; §4 now points to the generated table; cross-complete statistics and appendix extras (§2, §5.5) → see `decisions/0031-cross-complete-statistics-and-appendix-extras.md`; verdicts around the APA set, typed numbers, synthetic parked (§3, §4, §13) → see `decisions/0032-verdicts-around-the-apa-set.md`.
 
 ## 1. Purpose and framing
 
@@ -48,15 +48,17 @@ Risk to design against: the tool must not become a respectable excuse for not sh
 
 The two directions use the same statistics: what the author's appendix reports is exactly the input the reader's check needs.
 
-## 3. Triage: three verdicts
+## 3. Triage: three verdicts (`decisions/0032`)
 
 Whether raw data is "needed" depends on what the reader wants to do, not only on the model. The triage separates exact from approximate reproduction, using one rule (→ `decisions/0004`). An analysis is ✅ only if all three hold: (1) the summaries mathematically determine the result, (2) a round-trip test passes, (3) the summaries are clearly less identifying than the raw data. If one fails, it moves down:
 
 | Verdict | Meaning |
 |---|---|
-| ✅ Summary statistics suffice | exact reproduction; package generates the markdown appendix |
-| 🔁 Synthetic data possible | approximate reproduction only; quality measured by refitting the model on synthetic data; share the raw data if you can |
-| 🔒 Needs the raw data | summaries are not sufficient and synthetic data does not work, **or** the needed summaries are close to the raw data (no real privacy gain, only less information). Diagnostics, reanalysis and fraud detection always need the raw data and are always listed under "what is lost" |
+| ✅ APA set suffices | the numbers APA already asks for reproduce the result exactly, directly or through an exact identity at printed precision (simple regression: r = standardized β) |
+| ➕ APA set + additions suffice | the APA set plus named additions reproduce it; the verdict names each addition and why, with its implied range when the APA numbers bound it roughly (paired t: r) |
+| 🔒 Needs the raw data | no finite set of summaries determines the result, **or** the needed summaries are close to the raw data (no real privacy gain, only less information). Diagnostics, reanalysis and fraud detection always need the raw data and are always listed under "what is lost" |
+
+Synthetic data is parked (`decisions/0032`): not a verdict; the advice text may name it as an option outside reprokit. Reviving it needs its own ADR that first tests whether it holds up.
 
 Every verdict ends with "sharing the raw data remains the standard", citing APA §1.14 and Ethics Code Standard 8.14 — it is APA policy, not this project's opinion.
 
@@ -72,17 +74,17 @@ Verdict-only in v1 (a `sufficient_stats()` verdict and advice, no appendix or ch
 |---|---|---|---|---|
 | Rank tests | Mann-Whitney, Wilcoxon, Kruskal-Wallis, Spearman ρ | 🔒 raw data | ranks | fails 1: means and SDs do not determine rank tests; the ranks are nearly the data |
 | GLM | Logistic / Poisson, categorical predictors | ✅ exact (borderline) | counts per combination of predictor levels | outside v1; same disclosure note as χ² |
-| | Logistic / Poisson, continuous predictors | 🔁 synthetic | — | fails 1: no finite set of summaries determines the fit |
+| | Logistic / Poisson, continuous predictors | 🔒 raw data (synthetic parked) | — | fails 1: no finite set of summaries determines the fit |
 | | Robust / cluster-robust SEs | 🔒 raw data | residuals | fails 1 |
-| Mediation | binary mediator or outcome | 🔁 synthetic | — | fails 1 |
+| Mediation | binary mediator or outcome | 🔒 raw data (synthetic parked) | — | fails 1 |
 | Effect sizes | standalone β, d, η², ω², g | ✅ only with a declared convention | the statistics they follow from | without a convention, no claim |
 | Longitudinal | RM ANOVA, uncorrected F | ✅ exact | M, SD per time point + average covariance | verified: average suffices; outside v1 |
 | | RM ANOVA, GG/HF-corrected, or pairwise comparisons | ✅ exact | all pairwise correlations | verified: average changes GG epsilon; outside v1 |
 | | Mixed / growth model with missing time points | 🔒 raw data | (per-person sums and cross-products) | fails 3: nearly the raw data |
 | | GEE | 🔒 raw data | residuals | fails 1 |
-| Multilevel | Linear random intercept | 🔁 synthetic | (n_j, sums and cross-products per cluster) | fails 2: not validated against lme4; v2 |
+| Multilevel | Linear random intercept | 🔒 raw data (synthetic parked) | (n_j, sums and cross-products per cluster) | fails 2: not validated against lme4; v2 |
 | | Linear random slopes | 🔒 no claim | — | fails 2: not tested |
-| | Logistic multilevel (GLMM) | 🔁 synthetic | — | fails 1 |
+| | Logistic multilevel (GLMM) | 🔒 raw data (synthetic parked) | — | fails 1 |
 | SEM | continuous, ML, complete cases | ✅ exact | covariance matrix, means, n | outside v1 |
 | | FIML, MLR / robust, WLSMV | 🔒 raw data | — | fails 1 |
 | Every model | diagnostics, reanalysis, fraud detection | 🔒 raw data | — | always listed under "what is lost" |
