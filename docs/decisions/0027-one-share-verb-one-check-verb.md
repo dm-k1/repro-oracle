@@ -71,3 +71,5 @@ Date: 2026-11-25 · Status: accepted
 ## Amendment (2026-11-25)
 
 Point 3 is amended by `0029-reproduce-is-internal.md`: `reproduce()` is not exported.
+
+Point 2 is amended by `0030-reprokit-states-what-is-lost.md`: `lost` is not an argument; reprokit fills it from the handler.
