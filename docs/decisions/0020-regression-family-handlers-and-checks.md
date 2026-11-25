@@ -186,3 +186,9 @@ Alternatives considered:
   The other §4 rows are unchanged.
 - **Open until implementation:** whether `lm_moderation` should also accept a numeric × factor
   term with more than two levels. In v1 it does not, and such a fit falls back to `lm`.
+
+## Amendment (2026-11-25)
+
+Point 7 is amended by `0028-mediation-from-two-models-and-indirect-coherence.md`. A reported
+indirect effect is now checked for coherence with a·b from the reported a and b (point estimate
+only). Its CI and the c = c′ + a·b identity stay outside the checks.

@@ -122,6 +122,7 @@ Each analysis type is a handler that defines: how to triage, what to store, how 
 - Fitted model objects where possible (standard practice): lm, aov and chisq.test, which retain their data; later glm, lmer / lavaan objects.
 - t.test and cor.test results together with `data`: the choices are read from the result, the summaries from the data, and the two must match (`decisions/0026`, `decisions/0027`).
 - Formula + data + `test` for every v1 test, including those without a single model object (mediation).
+- Simple mediation also from its two `lm` fits (mediator model, outcome model), identified by role (`decisions/0028`).
 - Both routes produce the same object.
 
 ### 5.4 Behaviour rules
