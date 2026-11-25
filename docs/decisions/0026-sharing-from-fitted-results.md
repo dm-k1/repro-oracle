@@ -53,3 +53,9 @@ reprokit checks that the result follows from that data before it accepts it.
 - Plan §5.3 is now true for aov. It also covers htest results with `data`.
 - The app's .rds upload accepts every result that holds its data (lm, aov, chisq.test).
 - New NEWS bullets. The release tag waits for this.
+
+## Amendment (2026-11-25)
+
+The interface parts are superseded by `0027-one-share-verb-one-check-verb.md`: results go into
+`sufficient_stats()`, `appendix()` and `reproduce()`, and `triage()` is internal. The matching
+rules above (points 1–5) stand.

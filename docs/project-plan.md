@@ -1,7 +1,7 @@
 # Reproducibility oracle — project plan
 
 Status: design decisions up to 25 Nov 2026. Package name: `reprokit` (`decisions/0023`).
-Changed since: repository layout → see `decisions/0001-two-repositories.md`; verdict rule and coverage table (§3, §4, §12) → see `decisions/0004-sufficiency-rule-for-verdicts.md`; framing, checks and appendix (§1, §2, §4, §5.5, §6) → see `decisions/0010-coverage-checks-and-the-apa-gap.md`, which grounds the APA baseline in the Publication Manual (7th ed.) §3.7, §6.43, §6.44, §1.14 and JARS–Quant (Manual Table 3.1) for the tests and outcome descriptives; see `decisions/0018-jars-and-the-regression-apa-sets.md`; coverage model, the one coverage table, the appendix blocks and the v1 scope (§2, §4, §5.5, §6, §12, §13) → see `decisions/0013-coverage-is-apa-versus-sufficient-and-v1-scope.md`, which supersedes ADR 0010 points 1 and 5; the build step 5 handlers (one-way ANOVA, χ², factorial ANOVA; §4, §5.5, §13) → see `decisions/0015-oneway-anova-f-range-and-engine-extensions.md`, `decisions/0016-chi-squared-from-counts.md` and `decisions/0017-factorial-anova-effects-ss-type-and-exact-ranges.md`; the regression family (§4, §5.5, §13) → see `decisions/0020-regression-family-handlers-and-checks.md`; the v1 release (name, disclosure threshold and per-handler disclosure; §7, §15) → see `decisions/0023-v1-release-name-threshold-and-disclosure-per-handler.md`; the `conventions()` accessor (§5.5) → see `decisions/0024-exported-conventions-accessor.md`; a labelled default SS type when sharing → see `decisions/0025-default-ss-type-on-the-share-side.md`; sharing from fitted results (§5.3) → see `decisions/0026-sharing-from-fitted-results.md`; §4 now points to the generated table.
+Changed since: repository layout → see `decisions/0001-two-repositories.md`; verdict rule and coverage table (§3, §4, §12) → see `decisions/0004-sufficiency-rule-for-verdicts.md`; framing, checks and appendix (§1, §2, §4, §5.5, §6) → see `decisions/0010-coverage-checks-and-the-apa-gap.md`, which grounds the APA baseline in the Publication Manual (7th ed.) §3.7, §6.43, §6.44, §1.14 and JARS–Quant (Manual Table 3.1) for the tests and outcome descriptives; see `decisions/0018-jars-and-the-regression-apa-sets.md`; coverage model, the one coverage table, the appendix blocks and the v1 scope (§2, §4, §5.5, §6, §12, §13) → see `decisions/0013-coverage-is-apa-versus-sufficient-and-v1-scope.md`, which supersedes ADR 0010 points 1 and 5; the build step 5 handlers (one-way ANOVA, χ², factorial ANOVA; §4, §5.5, §13) → see `decisions/0015-oneway-anova-f-range-and-engine-extensions.md`, `decisions/0016-chi-squared-from-counts.md` and `decisions/0017-factorial-anova-effects-ss-type-and-exact-ranges.md`; the regression family (§4, §5.5, §13) → see `decisions/0020-regression-family-handlers-and-checks.md`; the v1 release (name, disclosure threshold and per-handler disclosure; §7, §15) → see `decisions/0023-v1-release-name-threshold-and-disclosure-per-handler.md`; the `conventions()` accessor (§5.5) → see `decisions/0024-exported-conventions-accessor.md`; a labelled default SS type when sharing → see `decisions/0025-default-ss-type-on-the-share-side.md`; sharing from fitted results (§5.3) → see `decisions/0026-sharing-from-fitted-results.md`; the v1 API, one share verb and one check verb (§5.3, §5.5) → see `decisions/0027-one-share-verb-one-check-verb.md`; §4 now points to the generated table.
 
 ## 1. Purpose and framing
 
@@ -119,8 +119,9 @@ Each analysis type is a handler that defines: how to triage, what to store, how 
 
 ### 5.3 Input interface (decided: both)
 
-- Fitted model objects where possible (standard practice): lm, glm, aov, later lmer / lavaan objects, which retain their model frame.
-- Formula + data for tests whose result objects do not contain the data (t.test, chisq.test, cor.test).
+- Fitted model objects where possible (standard practice): lm, aov and chisq.test, which retain their data; later glm, lmer / lavaan objects.
+- t.test and cor.test results together with `data`: the choices are read from the result, the summaries from the data, and the two must match (`decisions/0026`, `decisions/0027`).
+- Formula + data + `test` for every v1 test, including those without a single model object (mediation).
 - Both routes produce the same object.
 
 ### 5.4 Behaviour rules
@@ -130,19 +131,17 @@ Each analysis type is a handler that defines: how to triage, what to store, how 
 - Summaries are computed on complete cases of the model variables only; pairwise deletion is never used.
 - Values are stored at full precision.
 
-### 5.5 Planned functions (names provisional)
+### 5.5 Functions (v1 API, `decisions/0027`)
 
 | Function | Direction | Does |
 |---|---|---|
-| `triage()` | share | verdict per route, with reasons |
-| `sufficient_stats()` | share | stores the sufficient statistics of a fitted model or formula + data |
-| `reproduce()` | share | reproduces the results from the sufficient statistics; must equal the original |
-| `appendix()` | share | writes the markdown appendix: (a) APA set, (b) missing numbers with values and reasons, (c) choices with the author's answers, (d) APA numbers not checkable with reasons; then disclosure check, reason, what is lost |
-| `coverage_table()` | share | the one coverage table (§4), generated from the registry (`decisions/0013`) |
-| `conventions()` | share/check | the effect-size conventions and SS types each handler accepts, read from the registry (`decisions/0024`) |
+| `sufficient_stats()` | share | the author's verb: takes a model or result (lm, aov, chisq.test, t.test/cor.test + `data`) or formula + `data` + `test`; never errors on the verdict; returns the verdict with reasons, what must be published, the default "what is lost", and the summaries when they suffice (absorbs the former `triage()`) |
+| `appendix()` | share | writes the markdown appendix from a model/result or a `sufficient_stats` object, with `sharing_reason`, `lost` and `choices`: (a) APA set, (b) missing numbers with values and reasons, (c) choices with the author's answers, (d) APA numbers not checkable with reasons; then the raw-data note |
+| `reproduce()` | both | exact recomputation from a `sufficient_stats` object, a model/result or formula + data; must equal the original |
+| `check_reported()` | check | the reader's verb: `check_reported(test, ...)` from printed numbers only; evaluates every relation whose inputs are reported, returns a status per number, a coverage level and what is missing. The former `check_t()`, `check_r()`, `check_F()`, `check_chisq()`, `check_lm()` and `check_mediation()` are internal |
+| `coverage_table()` | reference | the one coverage table (§4), generated from the registry (`decisions/0013`) |
+| `conventions()` | reference | the effect-size conventions and SS types each handler accepts, read from the registry (`decisions/0024`) |
 | `synthesize()` | share | (later) synthetic data via synthpop + utility report |
-| `check_reported()` | check | the engine: evaluates every relation whose inputs are reported, returns a status per number, a coverage level and what is missing |
-| `check_*()` | check | thin wrappers around `check_reported()`, from reported numbers only: `check_t()`, `check_r()`, `check_F()`, `check_chisq()`, `check_lm()` and `check_mediation()` exist (`decisions/0015`, `decisions/0016`, `decisions/0020`). A reported CI is checked inside its test's wrapper, not by a wrapper of its own |
 
 ## 6. Check direction: rules
 
@@ -236,7 +235,7 @@ Prior art to cite: statcheck (Nuijten & Epskamp), JATSdecoder `get.stats()` (Bö
 4. ✅ `appendix()` with the four blocks, snapshot tests (the four handlers that existed then: one-sample, independent and paired t; Pearson).
 5. ✅ χ² (independence, goodness of fit), one-way and factorial ANOVA handlers, each with relations and validation. Done so far: one-way ANOVA and `check_F()` (`decisions/0015`); χ² independence and goodness of fit and `check_chisq()` (`decisions/0016`, `decisions/0021`); two-factor between ANOVA through `check_F(effect =)` (`decisions/0017`, `decisions/0019`, `decisions/0022`).
 6. ✅ Regression family (simple, multiple, moderation, mediation) with `check_lm()` and `check_mediation()`, per `decisions/0020`.
-7. Release v1: README with the generated table, vignette, app share module, NEWS, tag. Done: per-handler disclosure (`decisions/0023`), version 0.1.0, README.Rmd, vignettes with recorded validation results, app share tab, `conventions()` (`decisions/0024`). Open: sharing from fitted results (aov, t.test, cor.test, chisq.test; `decisions/0026`), then push and tag `v0.1.0`.
+7. Release v1: README with the generated table, vignette, app share module, NEWS, tag. Done: per-handler disclosure (`decisions/0023`), version 0.1.0, README.Rmd, vignettes with recorded validation results, app share tab, `conventions()` (`decisions/0024`). Open: the v1 API (`sufficient_stats()`, `appendix()`, `reproduce()`, `check_reported()`) with sharing from fitted results (`decisions/0026`, `decisions/0027`), then push and tag `v0.1.0`.
 8. Shiny app tabs + scenario cards; shinylive deployment via GitHub Actions.
 9. (v2) synthetic route; random-intercept model.
 
