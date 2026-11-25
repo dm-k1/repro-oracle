@@ -138,7 +138,7 @@ Each analysis type is a handler that defines: how to triage, what to store, how 
 |---|---|---|
 | `sufficient_stats()` | share | the author's verb: takes a model or result (lm, aov, chisq.test, t.test/cor.test + `data`) or formula + `data` + `test`; never errors on the verdict; returns the verdict with reasons, what must be published, the default "what is lost", and the summaries when they suffice (absorbs the former `triage()`) |
 | `appendix()` | share | writes the markdown appendix from a model/result or a `sufficient_stats` object, with `sharing_reason`, `lost` and `choices`: (a) APA set, (b) missing numbers with values and reasons, (c) choices with the author's answers, (d) APA numbers not checkable with reasons; then the raw-data note |
-| `reproduce()` | both | exact recomputation from a `sufficient_stats` object, a model/result or formula + data; must equal the original |
+| `reproduce()` | internal | the exact engine behind `appendix()`, not exported (`decisions/0029`); must equal the original |
 | `check_reported()` | check | the reader's verb: `check_reported(test, ...)` from printed numbers only; evaluates every relation whose inputs are reported, returns a status per number, a coverage level and what is missing. The former `check_t()`, `check_r()`, `check_F()`, `check_chisq()`, `check_lm()` and `check_mediation()` are internal |
 | `coverage_table()` | reference | the one coverage table (§4), generated from the registry (`decisions/0013`) |
 | `conventions()` | reference | the effect-size conventions and SS types each handler accepts, read from the registry (`decisions/0024`) |

@@ -67,3 +67,7 @@ Date: 2026-11-25 · Status: accepted
   - one shared set of formulas for the range engine and reproduce();
   - check_reported() given an appendix's summaries, comparing reproduce() output with the printed
     numbers within rounding.
+
+## Amendment (2026-11-25)
+
+Point 3 is amended by `0029-reproduce-is-internal.md`: `reproduce()` is not exported.
