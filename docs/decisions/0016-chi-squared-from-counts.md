@@ -136,3 +136,7 @@ Alternatives considered:
 - The plan rows stay as they are. Plan §5.5 line 159 is updated when `check_chisq()` exists.
 - The validity of the χ² approximation (expected counts below 5) is not checked. It goes in the
   handler's `lost` list, not in the check.
+
+## Amendment (2026-11-25, API)
+
+The public functions named here are superseded by `0027-one-share-verb-one-check-verb.md`, `0029-reproduce-is-internal.md` and `0030-reprokit-states-what-is-lost.md`: `triage()`, `reproduce()` and the `check_*()` wrappers are internal; authors use `sufficient_stats()` and `appendix()`, readers use `check_reported()`. The decisions above stand.

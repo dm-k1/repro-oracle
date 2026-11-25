@@ -31,3 +31,7 @@ Date: 2026-11-22 · Status: accepted (changes plan §5, §8, §12, §13)
 - − Longer name to type.
 - Open: the package name `reprokit` (plan §15) no longer matches the object name. It is
   not renamed here; decide together with the final package name.
+
+## Amendment (2026-11-25, API)
+
+The public functions named here are superseded by `0027-one-share-verb-one-check-verb.md`, `0029-reproduce-is-internal.md` and `0030-reprokit-states-what-is-lost.md`: `triage()`, `reproduce()` and the `check_*()` wrappers are internal; authors use `sufficient_stats()` and `appendix()`, readers use `check_reported()`. The decisions above stand.

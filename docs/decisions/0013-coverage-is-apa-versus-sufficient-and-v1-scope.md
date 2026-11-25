@@ -120,3 +120,7 @@ Alternatives considered:
 
 - APA Publication Manual (7th ed.), §3.7, §6.43, §1.14, as quoted in ADR 0010.
 - ADR 0010, ADR 0011, ADR 0012.
+
+## Amendment (2026-11-25)
+
+The reason for not sharing is optional, per `0030-reprokit-states-what-is-lost.md`: when it is missing, `appendix()` warns and states it as not given. "What is lost" is stated by reprokit from the handler.

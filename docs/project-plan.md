@@ -1,7 +1,7 @@
 # Reproducibility oracle — project plan
 
 Status: design decisions up to 25 Nov 2026. Package name: `reprokit` (`decisions/0023`).
-Changed since: repository layout → see `decisions/0001-two-repositories.md`; verdict rule and coverage table (§3, §4, §12) → see `decisions/0004-sufficiency-rule-for-verdicts.md`; framing, checks and appendix (§1, §2, §4, §5.5, §6) → see `decisions/0010-coverage-checks-and-the-apa-gap.md`, which grounds the APA baseline in the Publication Manual (7th ed.) §3.7, §6.43, §6.44, §1.14 and JARS–Quant (Manual Table 3.1) for the tests and outcome descriptives; see `decisions/0018-jars-and-the-regression-apa-sets.md`; coverage model, the one coverage table, the appendix blocks and the v1 scope (§2, §4, §5.5, §6, §12, §13) → see `decisions/0013-coverage-is-apa-versus-sufficient-and-v1-scope.md`, which supersedes ADR 0010 points 1 and 5; the build step 5 handlers (one-way ANOVA, χ², factorial ANOVA; §4, §5.5, §13) → see `decisions/0015-oneway-anova-f-range-and-engine-extensions.md`, `decisions/0016-chi-squared-from-counts.md` and `decisions/0017-factorial-anova-effects-ss-type-and-exact-ranges.md`; the regression family (§4, §5.5, §13) → see `decisions/0020-regression-family-handlers-and-checks.md`; the v1 release (name, disclosure threshold and per-handler disclosure; §7, §15) → see `decisions/0023-v1-release-name-threshold-and-disclosure-per-handler.md`; the `conventions()` accessor (§5.5) → see `decisions/0024-exported-conventions-accessor.md`; a labelled default SS type when sharing → see `decisions/0025-default-ss-type-on-the-share-side.md`; sharing from fitted results (§5.3) → see `decisions/0026-sharing-from-fitted-results.md`; the v1 API, one share verb and one check verb (§5.3, §5.5) → see `decisions/0027-one-share-verb-one-check-verb.md`; §4 now points to the generated table.
+Changed since: repository layout → see `decisions/0001-two-repositories.md`; verdict rule and coverage table (§3, §4, §12) → see `decisions/0004-sufficiency-rule-for-verdicts.md`; framing, checks and appendix (§1, §2, §4, §5.5, §6) → see `decisions/0010-coverage-checks-and-the-apa-gap.md`, which grounds the APA baseline in the Publication Manual (7th ed.) §3.7, §6.43, §6.44, §1.14 and JARS–Quant (Manual Table 3.1) for the tests and outcome descriptives; see `decisions/0018-jars-and-the-regression-apa-sets.md`; coverage model, the one coverage table, the appendix blocks and the v1 scope (§2, §4, §5.5, §6, §12, §13) → see `decisions/0013-coverage-is-apa-versus-sufficient-and-v1-scope.md`, which supersedes ADR 0010 points 1 and 5; the build step 5 handlers (one-way ANOVA, χ², factorial ANOVA; §4, §5.5, §13) → see `decisions/0015-oneway-anova-f-range-and-engine-extensions.md`, `decisions/0016-chi-squared-from-counts.md` and `decisions/0017-factorial-anova-effects-ss-type-and-exact-ranges.md`; the regression family (§4, §5.5, §13) → see `decisions/0020-regression-family-handlers-and-checks.md`; the v1 release (name, disclosure threshold and per-handler disclosure; §7, §15) → see `decisions/0023-v1-release-name-threshold-and-disclosure-per-handler.md`; the `conventions()` accessor (§5.5) → see `decisions/0024-exported-conventions-accessor.md`; a labelled default SS type when sharing → see `decisions/0025-default-ss-type-on-the-share-side.md`; sharing from fitted results (§5.3) → see `decisions/0026-sharing-from-fitted-results.md`; the v1 API, one share verb and one check verb (§5.3, §5.5) → see `decisions/0027-one-share-verb-one-check-verb.md`; mediation from two models and the indirect effect checked for coherence (§5.3) → see `decisions/0028-mediation-from-two-models-and-indirect-coherence.md`; `reproduce()` internal (§5.5) → see `decisions/0029-reproduce-is-internal.md`; "what is lost" from the handler and an optional reason for not sharing (§1, §5.5) → see `decisions/0030-reprokit-states-what-is-lost.md`; §4 now points to the generated table.
 
 ## 1. Purpose and framing
 
@@ -37,13 +37,13 @@ reported and that it cannot be specified in general — this package specifies i
 checks whether a paper's numbers meet it. The sharpest case is the paired t, where APA's own generic
 list (per-cell n, M, SD) does not determine the test statistic.
 
-Risk to design against: the tool must not become a respectable excuse for not sharing. Every output therefore (a) requires a stated reason for not sharing and (b) lists what readers lose.
+Risk to design against: the tool must not become a respectable excuse for not sharing. Every appendix therefore (a) asks for the author's reason for not sharing (optional; when it is missing, reprokit warns and the appendix says it was not stated, `decisions/0030`) and (b) lists what readers lose, as stated by reprokit.
 
 ## 2. Two directions
 
 | Direction | User | Question | Output |
 |---|---|---|---|
-| Share | author who cannot share raw data | "What must I report so others can reproduce this?" | verdict, markdown appendix in four blocks: (a) the APA set; (b) the missing numbers (sufficient − APA) with their values and a reason each; (c) the choices to declare, with the author's answer; (d) the APA numbers that stay not checkable, with reasons — then disclosure check, reason for not sharing, "what is lost" (`decisions/0013`) |
+| Share | author who cannot share raw data | "What must I report so others can reproduce this?" | verdict, markdown appendix in four blocks: (a) the APA set; (b) the missing numbers (sufficient − APA) with their values and a reason each; (c) the choices to declare, with the author's answer; (d) the APA numbers that stay not checkable, with reasons — then disclosure check, the author's reason for not sharing (optional, warned when missing), "what is lost" as stated by reprokit (`decisions/0013`, `decisions/0030`) |
 | Check | reader / reviewer | "Do this paper's reported numbers fit together, and how much of them can be checked at all?" | per reported number: verified / coherent / inconsistent / not checkable, a coverage level, and which missing numbers would raise it — with ranges and variants tried (`decisions/0010`) |
 
 The two directions use the same statistics: what the author's appendix reports is exactly the input the reader's check needs.
@@ -66,7 +66,7 @@ Every verdict ends with "sharing the raw data remains the standard", citing APA 
 
 The hand-made table that stood here was the target for `coverage_table()`. Since reprokit 0.1.0 the function covers every v1 test, so the table is no longer kept here by hand: the authoritative version is the output of `reprokit::coverage_table()`, rendered in the reprokit README at build time. Missing and checkable are computed (set difference; reachability through `relations`); only the reasons and the choices are declared, in the registry. A change to a row is a change to the registry, recorded in an ADR.
 
-Triage-only in v1 (a verdict and advice, no appendix or check). Verdicts follow the three-condition rule in §3 (`decisions/0004`); "fails" names the condition that moves a row down.
+Verdict-only in v1 (a `sufficient_stats()` verdict and advice, no appendix or check). Verdicts follow the three-condition rule in §3 (`decisions/0004`); "fails" names the condition that moves a row down.
 
 | Family | Analysis | Verdict | What would be needed | Note |
 |---|---|---|---|---|
@@ -93,7 +93,7 @@ Pattern for the presentation: for the simple between-group tests APA's generic l
 
 | Layer | Job | Rule |
 |---|---|---|
-| R package (core) | triage, sufficient statistics, reproduction, appendices, checks | no UI; fully tested; usable without Shiny |
+| R package (core) | verdicts, sufficient statistics, reproduction (internal), appendices, checks | no UI; fully tested; usable without Shiny |
 | Shiny app (front end) | the oracle: forms, buttons, scenario cards | contains no statistics; only calls package functions |
 | GitHub | code, tests, documentation, hosting | every push runs the tests |
 
@@ -105,14 +105,14 @@ One central S3 object for the share direction, made by `sufficient_stats()`, hol
 - sufficient statistics (means, covariance matrix, counts, per-cluster summaries)
 - metadata: complete-case n, contrast coding, effect-size conventions, rounding precision, SS type
 - disclosure flags (small cells, small clusters, extreme values)
-- stated reason for not sharing (required)
+- stated reason for not sharing (optional; warned and marked "not stated by the author" when missing, `decisions/0030`)
 - "what is lost" list
 
 The share functions create or use this object. The check functions (`check_*()`) do not: they work from the numbers a paper reports. The object stores statistics in that same reporting form (n, M, SD, r) whenever it is sufficient, so the check side sets the vocabulary (`decisions/0009`).
 
 ### 5.2 Registry of model handlers
 
-Each analysis type is a handler that defines: how to triage, what to store, how to reproduce, what is lost.
+Each analysis type is a handler that defines: how to assess, what to store, how to reproduce, what is lost (stated by the handler, never by the author: `decisions/0030`).
 
 - Adding a model = adding a handler.
 - The coverage table in the README/guideline is `coverage_table()`, generated from the registry, so documentation and package cannot contradict each other.
@@ -127,7 +127,7 @@ Each analysis type is a handler that defines: how to triage, what to store, how 
 
 ### 5.4 Behaviour rules
 
-- `triage()` always returns a verdict, including "summaries insufficient, because…". It never crashes on unsupported models.
+- `sufficient_stats()` always returns a verdict (internal `assess()`, `decisions/0027`), including "summaries insufficient, because…". It never crashes on unsupported models.
 - Functions asked to do the impossible (e.g. refit a GLMM from summaries) stop with an error that explains why and points to alternatives (raw data, synthetic data, federated analysis).
 - Summaries are computed on complete cases of the model variables only; pairwise deletion is never used.
 - Values are stored at full precision.
@@ -202,7 +202,7 @@ Verified so far (scripts in the design conversation): independent and paired t, 
 
 Three tabs:
 
-- "I can't share my data" — upload data or pick a demo dataset, choose an analysis, give a reason → verdict, downloadable markdown appendix, "what is lost".
+- "I can't share my data" — upload data or pick a demo dataset, choose an analysis, optionally give a reason for not sharing → verdict, downloadable markdown appendix, "what is lost".
 - "Does this paper add up?" — enter reported numbers → consistency verdict with ranges and variants.
 - "Class scenarios" — preset fictional study cards, some with planted inconsistencies or weak data-sharing excuses. The opening card is not fictional: APA's own sample t-test table (Manual 7th ed., Table 7.8) reports statistics that all check out, while its note says the t tests assume unequal variance — and the reported t and df fit Student, not Welch. Its Cohen's d also falls outside the range its own descriptives imply, under every convention tried, because the convention is not declared (`decisions/0010`). A card about a table that is right in its numbers and loose in its method is a better opening than a planted error. It makes the point before any invented example does, and it shows why the output never says which number is wrong.
 
@@ -224,7 +224,7 @@ Prior art to cite: statcheck (Nuijten & Epskamp), JATSdecoder `get.stats()` (Bö
 
 | Version | Contents |
 |---|---|
-| v1 (class) | share, check and appendix, each complete, for: χ² independence and goodness of fit; one-sample, independent (Student and Welch) and paired t; Pearson; one-way and factorial between ANOVA; simple, multiple, moderation and simple-mediation regression (`decisions/0013`). Triage-only (verdict + advice) for everything else: RM ANOVA, logistic/Poisson, SEM, rank tests and Spearman, standalone effect sizes, multilevel and mixed models, GEE. |
+| v1 (class) | share, check and appendix, each complete, for: χ² independence and goodness of fit; one-sample, independent (Student and Welch) and paired t; Pearson; one-way and factorial between ANOVA; simple, multiple, moderation and simple-mediation regression (`decisions/0013`). Verdict-only (verdict + advice) for everything else: RM ANOVA, logistic/Poisson, SEM, rank tests and Spearman, standalone effect sizes, multilevel and mixed models, GEE. |
 | v2 | synthetic route via synthpop with utility report; linear random-intercept model validated against lme4 (✅ only for large clusters); candidates moved out of v1: RM ANOVA, categorical logistic, SEM (ML), Monte Carlo CI as labelled replacement for the bootstrap CI |
 | Refuse list (summary route) | GLMMs, logistic/Poisson with continuous predictors, robust/cluster SEs and GEE, mixed models with missing time points, nonparametric tests, bootstrap CIs (Monte Carlo replacement only), SEM with FIML/MLR/WLSMV, random slopes until validated |
 
@@ -234,9 +234,9 @@ Prior art to cite: statcheck (Nuijten & Epskamp), JATSdecoder `get.stats()` (Bö
 2. ✅ Check engine with rounding ranges and variants (`decisions/0009`–`0012`).
 3. ✅ `coverage_table()` rewrite on the existing handlers: rename `reproducible` → `sufficient`, add `not_checkable` and `choices`, the computed missing/checkable columns and the package test (`decisions/0013`). Stop for review.
 4. ✅ `appendix()` with the four blocks, snapshot tests (the four handlers that existed then: one-sample, independent and paired t; Pearson).
-5. ✅ χ² (independence, goodness of fit), one-way and factorial ANOVA handlers, each with relations and validation. Done so far: one-way ANOVA and `check_F()` (`decisions/0015`); χ² independence and goodness of fit and `check_chisq()` (`decisions/0016`, `decisions/0021`); two-factor between ANOVA through `check_F(effect =)` (`decisions/0017`, `decisions/0019`, `decisions/0022`).
-6. ✅ Regression family (simple, multiple, moderation, mediation) with `check_lm()` and `check_mediation()`, per `decisions/0020`.
-7. Release v1: README with the generated table, vignette, app share module, NEWS, tag. Done: per-handler disclosure (`decisions/0023`), version 0.1.0, README.Rmd, vignettes with recorded validation results, app share tab, `conventions()` (`decisions/0024`). Open: the v1 API (`sufficient_stats()`, `appendix()`, `reproduce()`, `check_reported()`) with sharing from fitted results (`decisions/0026`, `decisions/0027`), then push and tag `v0.1.0`.
+5. ✅ χ² (independence, goodness of fit), one-way and factorial ANOVA handlers, each with relations and validation. Done so far: one-way ANOVA and `check_F()` (`decisions/0015`); χ² independence and goodness of fit and `check_chisq()` (`decisions/0016`, `decisions/0021`); two-factor between ANOVA through `check_F(effect =)` (`decisions/0017`, `decisions/0019`, `decisions/0022`). The `check_*()` wrappers are now internal behind `check_reported()` (`decisions/0027`).
+6. ✅ Regression family (simple, multiple, moderation, mediation) with `check_lm()` and `check_mediation()`, per `decisions/0020` (now internal behind `check_reported()`, `decisions/0027`; two-model mediation and indirect coherence, `decisions/0028`).
+7. Release v1: README with the generated table, vignette, app share module, NEWS, tag. Done: per-handler disclosure (`decisions/0023`), version 0.1.0, README.Rmd, vignettes with recorded validation results, app share tab, `conventions()` (`decisions/0024`). Open: the v1 API (`sufficient_stats()`, `appendix()`, `check_reported()`) with sharing from fitted results (`decisions/0026`–`decisions/0030`), then push and tag `v0.1.0`.
 8. Shiny app tabs + scenario cards; shinylive deployment via GitHub Actions.
 9. (v2) synthetic route; random-intercept model.
 

@@ -57,5 +57,5 @@ reprokit checks that the result follows from that data before it accepts it.
 ## Amendment (2026-11-25)
 
 The interface parts are superseded by `0027-one-share-verb-one-check-verb.md`: results go into
-`sufficient_stats()`, `appendix()` and `reproduce()`, and `triage()` is internal. The matching
+`sufficient_stats()` and `appendix()`, and `triage()` is internal. `reproduce()` is internal too (`0029-reproduce-is-internal.md`). The matching
 rules above (points 1–5) stand.

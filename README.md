@@ -4,7 +4,7 @@ Umbrella for two repositories:
 
 | Folder | Repository | Job |
 |---|---|---|
-| `reprokit/` | R package | all statistics: triage, kits, refits, appendices, consistency checks |
+| `reprokit/` | R package | all statistics: verdicts, sufficient statistics, appendices, consistency checks |
 | `reprokit-app/` | Shiny app (shinylive) | the oracle UI; contains **no statistics**, only calls `reprokit` |
 
 This workspace repo holds what belongs to neither: the project plan and the design decisions.

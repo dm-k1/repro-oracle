@@ -96,3 +96,7 @@ Alternatives considered:
   snapshots for the existing handlers must not change.
 - χ² reuses decisions 2, 3, 6 and 8; it needs no further engine change unless a continuity
   correction is a variant, which is decided with the χ² handler.
+
+## Amendment (2026-11-25, API)
+
+The public functions named here are superseded by `0027-one-share-verb-one-check-verb.md`, `0029-reproduce-is-internal.md` and `0030-reprokit-states-what-is-lost.md`: `triage()`, `reproduce()` and the `check_*()` wrappers are internal; authors use `sufficient_stats()` and `appendix()`, readers use `check_reported()`. The decisions above stand.

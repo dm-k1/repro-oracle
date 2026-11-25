@@ -192,3 +192,7 @@ Alternatives considered:
 Point 7 is amended by `0028-mediation-from-two-models-and-indirect-coherence.md`. A reported
 indirect effect is now checked for coherence with a·b from the reported a and b (point estimate
 only). Its CI and the c = c′ + a·b identity stay outside the checks.
+
+## Amendment (2026-11-25, API)
+
+The public functions named here are superseded by `0027-one-share-verb-one-check-verb.md`, `0029-reproduce-is-internal.md` and `0030-reprokit-states-what-is-lost.md`: `triage()`, `reproduce()` and the `check_*()` wrappers are internal; authors use `sufficient_stats()` and `appendix()`, readers use `check_reported()`. The decisions above stand.

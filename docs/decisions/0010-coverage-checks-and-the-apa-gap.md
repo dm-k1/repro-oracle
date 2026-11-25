@@ -284,3 +284,7 @@ Uses: a positive known-answer fixture (plan §8) asserting that its t, df and p 
 the variant-mismatch and undeclared-convention cases in the validation vignette; and a class
 scenario (plan §9) about a real table whose numbers are right while its stated method does not
 match them.
+
+## Amendment (2026-11-25, API)
+
+The public functions named here are superseded by `0027-one-share-verb-one-check-verb.md`, `0029-reproduce-is-internal.md` and `0030-reprokit-states-what-is-lost.md`: `triage()`, `reproduce()` and the `check_*()` wrappers are internal; authors use `sufficient_stats()` and `appendix()`, readers use `check_reported()`. The decisions above stand.

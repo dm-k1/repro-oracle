@@ -25,3 +25,7 @@ numbers does not measure what is identifiable.
 - − For two-group tests it adds nothing (two groups of ≥ threshold already give
   n ≥ 2 × threshold); it bites for regression and single-sample analyses.
 - − The factor 2 is a judgement call, confirmed 2026-11-22: it is the smallest n at which two groups can each reach the threshold, so the general rule matches what the per-group checks already demand of a two-group design.
+
+## Amendment (2026-11-25, API)
+
+The public functions named here are superseded by `0027-one-share-verb-one-check-verb.md`, `0029-reproduce-is-internal.md` and `0030-reprokit-states-what-is-lost.md`: `triage()`, `reproduce()` and the `check_*()` wrappers are internal; authors use `sufficient_stats()` and `appendix()`, readers use `check_reported()`. The decisions above stand.

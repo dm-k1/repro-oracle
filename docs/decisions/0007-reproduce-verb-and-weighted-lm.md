@@ -25,3 +25,7 @@ Date: 2026-11-22 · Status: accepted (changes plan §5, §8, §12)
   fits plus the random-design simulation).
 - − The kit format differs between weighted and unweighted lm (`sum_w` + `sscp` vs `cov`);
   `lm_crossproducts()` hides that from the reproduce code.
+
+## Amendment (2026-11-25, API)
+
+The public functions named here are superseded by `0027-one-share-verb-one-check-verb.md`, `0029-reproduce-is-internal.md` and `0030-reprokit-states-what-is-lost.md`: `triage()`, `reproduce()` and the `check_*()` wrappers are internal; authors use `sufficient_stats()` and `appendix()`, readers use `check_reported()`. The decisions above stand.
