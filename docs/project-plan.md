@@ -1,7 +1,7 @@
 # Reproducibility oracle — project plan
 
 Status: design decisions up to 25 Nov 2026. Package name: `reprokit` (`decisions/0023`).
-Changed since: repository layout → see `decisions/0001-two-repositories.md`; verdict rule and coverage table (§3, §4, §12) → see `decisions/0004-sufficiency-rule-for-verdicts.md`; framing, checks and appendix (§1, §2, §4, §5.5, §6) → see `decisions/0010-coverage-checks-and-the-apa-gap.md`, which grounds the APA baseline in the Publication Manual (7th ed.) §3.7, §6.43, §6.44, §1.14 and JARS–Quant (Manual Table 3.1) for the tests and outcome descriptives; see `decisions/0018-jars-and-the-regression-apa-sets.md`; coverage model, the one coverage table, the appendix blocks and the v1 scope (§2, §4, §5.5, §6, §12, §13) → see `decisions/0013-coverage-is-apa-versus-sufficient-and-v1-scope.md`, which supersedes ADR 0010 points 1 and 5; the build step 5 handlers (one-way ANOVA, χ², factorial ANOVA; §4, §5.5, §13) → see `decisions/0015-oneway-anova-f-range-and-engine-extensions.md`, `decisions/0016-chi-squared-from-counts.md` and `decisions/0017-factorial-anova-effects-ss-type-and-exact-ranges.md`; the regression family (§4, §5.5, §13) → see `decisions/0020-regression-family-handlers-and-checks.md`; the v1 release (name, disclosure threshold and per-handler disclosure; §7, §15) → see `decisions/0023-v1-release-name-threshold-and-disclosure-per-handler.md`.
+Changed since: repository layout → see `decisions/0001-two-repositories.md`; verdict rule and coverage table (§3, §4, §12) → see `decisions/0004-sufficiency-rule-for-verdicts.md`; framing, checks and appendix (§1, §2, §4, §5.5, §6) → see `decisions/0010-coverage-checks-and-the-apa-gap.md`, which grounds the APA baseline in the Publication Manual (7th ed.) §3.7, §6.43, §6.44, §1.14 and JARS–Quant (Manual Table 3.1) for the tests and outcome descriptives; see `decisions/0018-jars-and-the-regression-apa-sets.md`; coverage model, the one coverage table, the appendix blocks and the v1 scope (§2, §4, §5.5, §6, §12, §13) → see `decisions/0013-coverage-is-apa-versus-sufficient-and-v1-scope.md`, which supersedes ADR 0010 points 1 and 5; the build step 5 handlers (one-way ANOVA, χ², factorial ANOVA; §4, §5.5, §13) → see `decisions/0015-oneway-anova-f-range-and-engine-extensions.md`, `decisions/0016-chi-squared-from-counts.md` and `decisions/0017-factorial-anova-effects-ss-type-and-exact-ranges.md`; the regression family (§4, §5.5, §13) → see `decisions/0020-regression-family-handlers-and-checks.md`; the v1 release (name, disclosure threshold and per-handler disclosure; §7, §15) → see `decisions/0023-v1-release-name-threshold-and-disclosure-per-handler.md`; the `conventions()` accessor (§5.5) → see `decisions/0024-exported-conventions-accessor.md`; a labelled default SS type when sharing → see `decisions/0025-default-ss-type-on-the-share-side.md`; sharing from fitted results (§5.3) → see `decisions/0026-sharing-from-fitted-results.md`; §4 now points to the generated table.
 
 ## 1. Purpose and framing
 
@@ -64,22 +64,7 @@ Every verdict ends with "sharing the raw data remains the standard", citing APA 
 
 **In one line:** per test, *missing = sufficient − APA*; per APA number, *checkable from the sufficient set or not, and why*; per test, *the choices to declare* (`decisions/0013`).
 
-This table is the specification `coverage_table()` must generate from the registry. Once the function covers every v1 test, this section points to its output instead of carrying a hand-made copy. Missing and checkable are computed (set difference; reachability through `relations`); only the reasons and the choices are declared. Rows for handlers that do not exist yet state what their relations must reach.
-
-| Test | APA reports | Sufficient | Missing (reason) | Checkable | Not checkable (reason) | Choices to declare |
-|---|---|---|---|---|---|---|
-| χ² independence | χ², df, p, N, the contingency table, V | the contingency table | — | χ², df, p, V | — | continuity correction for 2×2 |
-| χ² goodness of fit | χ², df, p, N, observed counts | observed counts, H0 proportions | H0 proportions, unless equal ("the expected counts depend on them") | χ², df, p | — | — |
-| One-sample t | n, M, SD, t, df, p, CI, d | n, M, SD, test value | — | df, t, p, CI, d | — | tails, level, d convention |
-| Independent t | n, M, SD per group, t, df, p, CI, d | n, M, SD per group | — | df, t, p, CI, d | — | Student/Welch, tails, level, d convention |
-| Paired t | n, M, SD per condition, t, df, p, CI, d | n, M, SD per condition, r between conditions | r ("t depends on the within-person correlation; per-condition M and SD do not determine it") | df, t, p, CI, d | — | tails, level, d convention (d_z, d_rm, d_av, g_av) |
-| Pearson r | n, M, SD of both variables, r, df, p, CI | n, r | — | df, CI, p (via t from r) | M, SD ("r does not depend on them") | tails, level |
-| One-way ANOVA | n, M, SD per group, F, df, p, η² | n, M, SD per group | — | df, F, p, η² | — | effect-size convention; variance assumption (equal variances, classical F, not Welch's) |
-| Factorial between | n, M, SD per cell, F, df, p per effect, partial η² | n, M, SD per cell | — | df, F, p, partial η² per effect (exact F for df1 = 1 effects and balanced main effects; coherence only otherwise) | — | SS type for unbalanced designs, effect-size convention |
-| Simple regression | n, M, SD of X and Y, b, SE, t, df, p, CI, R², F | n, M, SD of X and Y, r | — (r = b · SD_x / SD_y) | b, SE, t, p, CI; R², F, df, model p (also R² = r², t² = F) | — | level, R² convention (R² or adjusted R²) |
-| Multiple regression | n, M, SD per variable, b, SE, t, df, p, CI per term, R², F | n, M, SD, correlation matrix of all model columns | the correlations ("coefficients depend on how the predictors overlap") | b, SE, t, p, CI per term; R², F, df, model p (n only when k is known) | — | level, R² convention, factor coding |
-| Moderation | as multiple regression | + moments of the product X·Z | the X·Z moments ("cannot be derived from X and Z summaries") | as multiple regression | — | level, R² convention, centering, coding |
-| Simple mediation | a, b, c, c′ (b, SE, t, p, CI each), a·b, its CI, n, M, SD of X, M, Y | n, M, SD and correlations of X, M, Y | the correlations of X, M, Y | a, b, c, c′ (b, SE, t, p, CI each) | a·b and its CI ("inferred by bootstrap, which resamples cases; summaries cannot") | level |
+The hand-made table that stood here was the target for `coverage_table()`. Since reprokit 0.1.0 the function covers every v1 test, so the table is no longer kept here by hand: the authoritative version is the output of `reprokit::coverage_table()`, rendered in the reprokit README at build time. Missing and checkable are computed (set difference; reachability through `relations`); only the reasons and the choices are declared, in the registry. A change to a row is a change to the registry, recorded in an ADR.
 
 Triage-only in v1 (a verdict and advice, no appendix or check). Verdicts follow the three-condition rule in §3 (`decisions/0004`); "fails" names the condition that moves a row down.
 
@@ -154,6 +139,7 @@ Each analysis type is a handler that defines: how to triage, what to store, how 
 | `reproduce()` | share | reproduces the results from the sufficient statistics; must equal the original |
 | `appendix()` | share | writes the markdown appendix: (a) APA set, (b) missing numbers with values and reasons, (c) choices with the author's answers, (d) APA numbers not checkable with reasons; then disclosure check, reason, what is lost |
 | `coverage_table()` | share | the one coverage table (§4), generated from the registry (`decisions/0013`) |
+| `conventions()` | share/check | the effect-size conventions and SS types each handler accepts, read from the registry (`decisions/0024`) |
 | `synthesize()` | share | (later) synthetic data via synthpop + utility report |
 | `check_reported()` | check | the engine: evaluates every relation whose inputs are reported, returns a status per number, a coverage level and what is missing |
 | `check_*()` | check | thin wrappers around `check_reported()`, from reported numbers only: `check_t()`, `check_r()`, `check_F()`, `check_chisq()`, `check_lm()` and `check_mediation()` exist (`decisions/0015`, `decisions/0016`, `decisions/0020`). A reported CI is checked inside its test's wrapper, not by a wrapper of its own |
@@ -250,7 +236,7 @@ Prior art to cite: statcheck (Nuijten & Epskamp), JATSdecoder `get.stats()` (Bö
 4. ✅ `appendix()` with the four blocks, snapshot tests (the four handlers that existed then: one-sample, independent and paired t; Pearson).
 5. ✅ χ² (independence, goodness of fit), one-way and factorial ANOVA handlers, each with relations and validation. Done so far: one-way ANOVA and `check_F()` (`decisions/0015`); χ² independence and goodness of fit and `check_chisq()` (`decisions/0016`, `decisions/0021`); two-factor between ANOVA through `check_F(effect =)` (`decisions/0017`, `decisions/0019`, `decisions/0022`).
 6. ✅ Regression family (simple, multiple, moderation, mediation) with `check_lm()` and `check_mediation()`, per `decisions/0020`.
-7. Release v1: README with the generated table, vignette, app share module, NEWS, tag.
+7. Release v1: README with the generated table, vignette, app share module, NEWS, tag. Done: per-handler disclosure (`decisions/0023`), version 0.1.0, README.Rmd, vignettes with recorded validation results, app share tab, `conventions()` (`decisions/0024`). Open: sharing from fitted results (aov, t.test, cor.test, chisq.test; `decisions/0026`), then push and tag `v0.1.0`.
 8. Shiny app tabs + scenario cards; shinylive deployment via GitHub Actions.
 9. (v2) synthetic route; random-intercept model.
 
