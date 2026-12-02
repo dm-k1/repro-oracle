@@ -1,6 +1,6 @@
 # 0001. Package and app in two repositories
 
-Date: 2026-11-22 · Status: accepted (supersedes plan §11 "one repository")
+Date: 2026-11-22 · Status: superseded by 0033 (had superseded plan §11 "one repository")
 
 ## Context
 The plan (§11) proposed one repository with the app in a subfolder. The package must stay
