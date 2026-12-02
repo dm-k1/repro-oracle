@@ -38,9 +38,13 @@ Date: 2026-12-02 · Status: accepted (supersedes 0001; amends 0002)
    `reprokit-app`; its branches stay as they are. The workspace drops its submodule once the
    app runs from the package. Later app work happens in `reprokit`.
 8. **Hosting.** The browser version on GitHub Pages stays (ADR 0002). Its deploy workflow
-   moves to `reprokit` and exports `inst/app/` with shinylive. Open: how webR gets
-   `reprokit` without publishing to r-universe. Candidate: build a WebAssembly binary of
-   the package in CI and serve it from the same Pages site.
+   moves to `reprokit` and exports `inst/app/` with shinylive. webR gets `reprokit`
+   without r-universe: the `deploy-app` workflow builds a CRAN-like WebAssembly repository
+   of the package (`r-wasm/actions/build-rwasm`, webR image pinned to the version the
+   shinylive assets use) and publishes it to `/wasm/` on the gh-pages branch, next to the
+   app in `/app/` and the pkgdown site at the root; each deploy replaces only its own
+   folder. The browser build prepends a short bootstrap to `app.R` that installs
+   `reprokit` from `/wasm/` (dependencies from repo.r-wasm.org); `inst/app/` is unchanged.
 
 ## Consequences
 - + One install, one command: `run_app()`. Package and app versions can no longer drift.
@@ -53,4 +57,4 @@ Date: 2026-12-02 · Status: accepted (supersedes 0001; amends 0002)
 - − App changes now land in the package repository and its R CMD check, so app
   contributors work under the package's rules (`reprokit/CLAUDE.md`, lint, NEWS).
 - − R CMD check gains the app tests.
-- − The webR build of `reprokit` is still to be solved (point 8).
+- − The webR image tag and the shinylive version must be bumped together (point 8).
