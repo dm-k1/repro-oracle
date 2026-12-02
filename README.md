@@ -1,5 +1,15 @@
 # Reproducibility oracle — workspace
 
+## Open the app
+
+- **In the browser, nothing to install:** <https://dm-k1.github.io/reprokit/app/>
+  (the first load takes a while).
+- **Locally:** `remotes::install_github("dm-k1/reprokit")`, then `reprokit::run_app()`.
+
+Package documentation: <https://dm-k1.github.io/reprokit/>
+
+## What is here
+
 Umbrella for the `reprokit` repository:
 
 | Folder | Repository | Job |
@@ -32,6 +42,9 @@ git submodule update --init
 Rscript -e 'devtools::check("reprokit")'
 Rscript -e 'devtools::load_all("reprokit"); run_app()'
 ```
+
+A push to `reprokit` `main` redeploys the pkgdown site and the browser app
+(`reprokit/.github/workflows/deploy-app.yaml`).
 
 ## Submodule workflow
 
