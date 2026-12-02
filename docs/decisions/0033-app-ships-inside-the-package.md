@@ -22,7 +22,7 @@ Date: 2026-12-02 · Status: accepted (supersedes 0001; amends 0002)
    structure (`R/`, `text/`, `practice/`, `www/`, `app.R`).
 2. **Launcher.** `reprokit` exports `run_app(...)`, which runs
    `shiny::runApp(system.file("app", package = "reprokit"), ...)`.
-3. **Dependencies.** shiny, bslib, commonmark, fontawesome and yaml go in **Imports**, so
+3. **Dependencies.** shiny, bslib, commonmark, fontawesome, htmltools and yaml go in **Imports**, so
    installing `reprokit` installs everything the app needs. This amends ADR 0002's "Imports
    stay base R + stats": the statistics code in `R/` still calls only base R, stats and
    utils; only `run_app()` and the app use the rest. `test-dependencies.R` enforces both.
