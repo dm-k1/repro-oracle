@@ -1,0 +1,52 @@
+# 0033. The app ships inside the package
+
+Date: 2026-12-02 · Status: proposed (supersedes 0001 once accepted; amends 0002)
+
+## Context
+- ADR 0001 split the package and the app into two repositories. Its costs have shown up:
+  a package change the app needs takes two pull requests in order, submodule pointers are
+  bumped by hand (and once pointed at an app commit that existed only on one laptop), and
+  the app has to install `reprokit` from a remote, which for webR means r-universe, while
+  the package is not to be published there.
+- Users want one install: install the package and start the oracle from it.
+- The app on `reprokit-app` `main` (cfac5cb, Rayane's merged interface) already uses only
+  the exported v1 API (`sufficient_stats()`, `appendix()`, `check_reported()`,
+  `conventions()`, `coverage_table()`, `verdicts()`, `handlers()`, `quantity_names()`), so it
+  can move without a port.
+- What ADR 0001 bought must survive: the package stays usable, testable and citable without
+  Shiny (plan §5), its Imports stay base R + stats/utils (ADR 0002), and the app contains no
+  statistics.
+
+## Decision
+1. **Location.** The app's `app/` folder moves to `reprokit/inst/app/` unchanged in
+   structure (`R/`, `text/`, `practice/`, `www/`, `app.R`).
+2. **Launcher.** `reprokit` exports `run_app(...)`. It checks that the app's packages are
+   installed (`requireNamespace()`), stops with one install line if not, and runs
+   `shiny::runApp(system.file("app", package = "reprokit"), ...)`.
+3. **Dependencies.** shiny, bslib, commonmark, fontawesome and yaml go in **Suggests**, not
+   Imports. Installing `reprokit` does not pull in Shiny.
+4. **No statistics in the app.** The boundary used to enforce this; now tests do. The app's
+   `test-no-statistics.R` moves along, plus a test that nothing in `inst/app/` uses `:::` or
+   `getFromNamespace()` and every `reprokit::` call names an exported function.
+5. **Tests.** The app's tests move to `reprokit/tests/testthat/` as `test-app-*.R`, each
+   with `skip_if_not_installed()` for the Suggests packages, and run in R CMD check.
+6. **History.** The move imports `reprokit-app`'s history (its `app/` and `tests/` rewritten
+   to `inst/app/` and `tests/testthat/`), so authorship stays with the people who wrote it.
+   Only commits reachable from `reprokit-app` `origin/main` come along.
+7. **The old repository.** After the move, `reprokit-app` gets a README pointing to
+   `reprokit` and is archived on GitHub; the workspace drops its submodule.
+8. **Hosting.** The browser version on GitHub Pages stays (ADR 0002). Its deploy workflow
+   moves to `reprokit` and exports `inst/app/` with shinylive. Open: how webR gets
+   `reprokit` without publishing to r-universe. Candidate: build a WebAssembly binary of
+   the package in CI and serve it from the same Pages site.
+
+## Consequences
+- + One install, one command: `run_app()`. Package and app versions can no longer drift.
+- + A package change and the app change that uses it are one pull request.
+- + No submodule pointer for the app; `reprokit-app` no longer needs `Remotes:`.
+- − The no-statistics rule is a test, not a wall: an internal helper is one `:::` away, and
+  only the test stops it.
+- − App changes now land in the package repository and its R CMD check, so app
+  contributors work under the package's rules (`reprokit/CLAUDE.md`, lint, NEWS).
+- − R CMD check gains the app tests and their Suggests; they skip when Shiny is absent.
+- − The webR build of `reprokit` is still to be solved (point 8).
