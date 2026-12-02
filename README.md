@@ -3,7 +3,7 @@
 ## Open the app
 
 - **In the browser, nothing to install:** <https://dm-k1.github.io/reprokit/app/>
-  (the first load takes a while).
+  (starting takes about 1–2 minutes; the local version starts in seconds).
 - **Locally:** `remotes::install_github("dm-k1/reprokit")`, then `reprokit::run_app()`.
 
 Package documentation: <https://dm-k1.github.io/reprokit/>
