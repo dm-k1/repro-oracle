@@ -44,7 +44,9 @@ Date: 2026-12-02 · Status: accepted (supersedes 0001; amends 0002)
    shinylive assets use) and publishes it to `/wasm/` on the gh-pages branch, next to the
    app in `/app/` and the pkgdown site at the root; each deploy replaces only its own
    folder. The browser build prepends a short bootstrap to `app.R` that installs
-   `reprokit` from `/wasm/` (dependencies from repo.r-wasm.org); `inst/app/` is unchanged.
+   `reprokit` from `/wasm/` (dependencies from repo.r-wasm.org); `inst/app/` is unchanged It tests for the package with
+   `system.file()`, because in shinylive webR replaces `requireNamespace()` with a shim
+   that installs from repo.r-wasm.org only.
 
 ## Consequences
 - + One install, one command: `run_app()`. Package and app versions can no longer drift.
