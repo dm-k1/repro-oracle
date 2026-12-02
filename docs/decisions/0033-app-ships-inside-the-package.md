@@ -20,16 +20,17 @@ Date: 2026-12-02 · Status: accepted (supersedes 0001; amends 0002)
 ## Decision
 1. **Location.** The app's `app/` folder moves to `reprokit/inst/app/` unchanged in
    structure (`R/`, `text/`, `practice/`, `www/`, `app.R`).
-2. **Launcher.** `reprokit` exports `run_app(...)`. It checks that the app's packages are
-   installed (`requireNamespace()`), stops with one install line if not, and runs
+2. **Launcher.** `reprokit` exports `run_app(...)`, which runs
    `shiny::runApp(system.file("app", package = "reprokit"), ...)`.
-3. **Dependencies.** shiny, bslib, commonmark, fontawesome and yaml go in **Suggests**, not
-   Imports. Installing `reprokit` does not pull in Shiny.
+3. **Dependencies.** shiny, bslib, commonmark, fontawesome and yaml go in **Imports**, so
+   installing `reprokit` installs everything the app needs. This amends ADR 0002's "Imports
+   stay base R + stats": the statistics code in `R/` still calls only base R, stats and
+   utils; only `run_app()` and the app use the rest. `test-dependencies.R` enforces both.
 4. **No statistics in the app.** The boundary used to enforce this; now tests do. The app's
    `test-no-statistics.R` moves along, plus a test that nothing in `inst/app/` uses `:::` or
    `getFromNamespace()` and every `reprokit::` call names an exported function.
-5. **Tests.** The app's tests move to `reprokit/tests/testthat/` as `test-app-*.R`, each
-   with `skip_if_not_installed()` for the Suggests packages, and run in R CMD check.
+5. **Tests.** The app's tests move to `reprokit/tests/testthat/` as `test-app-*.R` and run
+   in R CMD check.
 6. **Credit.** The app is copied in, not history-rewritten: the commit that adds it names
    the `reprokit-app` commit it was copied from and carries a `Co-authored-by:` line for
    each author of that app.
@@ -43,11 +44,13 @@ Date: 2026-12-02 · Status: accepted (supersedes 0001; amends 0002)
 
 ## Consequences
 - + One install, one command: `run_app()`. Package and app versions can no longer drift.
+- − Installing `reprokit` pulls in Shiny and its dependencies, even for users who only
+  want the functions; the package is no longer dependency-light at install time.
 - + A package change and the app change that uses it are one pull request.
 - + No submodule pointer for the app; `reprokit-app` no longer needs `Remotes:`.
 - − The no-statistics rule is a test, not a wall: an internal helper is one `:::` away, and
   only the test stops it.
 - − App changes now land in the package repository and its R CMD check, so app
   contributors work under the package's rules (`reprokit/CLAUDE.md`, lint, NEWS).
-- − R CMD check gains the app tests and their Suggests; they skip when Shiny is absent.
+- − R CMD check gains the app tests.
 - − The webR build of `reprokit` is still to be solved (point 8).

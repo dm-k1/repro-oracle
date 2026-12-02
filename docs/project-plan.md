@@ -95,8 +95,8 @@ Pattern for the presentation: for the simple between-group tests APA's generic l
 
 | Layer | Job | Rule |
 |---|---|---|
-| R package (core) | verdicts, sufficient statistics, reproduction (internal), appendices, checks | no UI; fully tested; usable without Shiny |
-| Shiny app (front end) | the oracle: forms, buttons, scenario cards; ships in the package as `inst/app/`, started with `run_app()` (`decisions/0033`) | contains no statistics; only calls exported package functions (enforced by tests); its packages are Suggests |
+| R package (core) | verdicts, sufficient statistics, reproduction (internal), appendices, checks | no UI in the statistics code; fully tested; its functions work without loading Shiny (installing it installs Shiny, `decisions/0033`) |
+| Shiny app (front end) | the oracle: forms, buttons, scenario cards; ships in the package as `inst/app/`, started with `run_app()` (`decisions/0033`) | contains no statistics; only calls exported package functions (enforced by tests); its packages are Imports, used by nothing but `run_app()` and the app |
 | GitHub | code, tests, documentation, hosting | every push runs the tests |
 
 ### 5.1 The sufficient-statistics object (ADR 0008)
@@ -212,7 +212,7 @@ Three tabs:
 
 - The app runs entirely in the browser via webR and is hosted free on GitHub Pages.
 - Uploaded data never leaves the user's laptop — a deliberate teaching point in a lesson about data protection.
-- Constraint: the package must run in webR. Keep the core dependency-light (base R + stats); heavier packages (synthpop, lme4, lavaan) are optional (Suggests). Test their webR availability before relying on them; the synthetic route may stay R-only at first.
+- Constraint: the package must run in webR. Keep the statistics code dependency-light (base R + stats; the app's packages are Imports for `run_app()` only, `decisions/0033`); heavier packages (synthpop, lme4, lavaan) are optional (Suggests). Test their webR availability before relying on them; the synthetic route may stay R-only at first.
 
 ## 11. GitHub setup
 
