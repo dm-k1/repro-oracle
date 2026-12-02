@@ -1,6 +1,6 @@
 # 0033. The app ships inside the package
 
-Date: 2026-12-02 · Status: proposed (supersedes 0001 once accepted; amends 0002)
+Date: 2026-12-02 · Status: accepted (supersedes 0001; amends 0002)
 
 ## Context
 - ADR 0001 split the package and the app into two repositories. Its costs have shown up:
@@ -30,11 +30,12 @@ Date: 2026-12-02 · Status: proposed (supersedes 0001 once accepted; amends 0002
    `getFromNamespace()` and every `reprokit::` call names an exported function.
 5. **Tests.** The app's tests move to `reprokit/tests/testthat/` as `test-app-*.R`, each
    with `skip_if_not_installed()` for the Suggests packages, and run in R CMD check.
-6. **History.** The move imports `reprokit-app`'s history (its `app/` and `tests/` rewritten
-   to `inst/app/` and `tests/testthat/`), so authorship stays with the people who wrote it.
-   Only commits reachable from `reprokit-app` `origin/main` come along.
-7. **The old repository.** After the move, `reprokit-app` gets a README pointing to
-   `reprokit` and is archived on GitHub; the workspace drops its submodule.
+6. **Credit.** The app is copied in, not history-rewritten: the commit that adds it names
+   the `reprokit-app` commit it was copied from and carries a `Co-authored-by:` line for
+   each author of that app.
+7. **The old repository is left alone.** Nothing is committed, archived or renamed in
+   `reprokit-app`; its branches stay as they are. The workspace drops its submodule once the
+   app runs from the package. Later app work happens in `reprokit`.
 8. **Hosting.** The browser version on GitHub Pages stays (ADR 0002). Its deploy workflow
    moves to `reprokit` and exports `inst/app/` with shinylive. Open: how webR gets
    `reprokit` without publishing to r-universe. Candidate: build a WebAssembly binary of
