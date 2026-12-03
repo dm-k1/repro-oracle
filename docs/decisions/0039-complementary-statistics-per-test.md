@@ -84,7 +84,9 @@ Date: 2026-12-03 · Status: accepted (builds on 0036)
   already have relations. It is finished on its own: merged, with tests, R CMD check and CI green,
   and the hosted app working.
 - **Part 2** is points 3 to 7: matrix input, the new relations, the correlation grid and the
-  evidence. It starts only after part 1 has passed, and the grid joins the block part 1 built.
+  evidence. Its package side (input, relations, ranges, evidence) is built in parallel on top
+  of 0036, whose check from the descriptives it extends; it is merged only after part 1 has
+  passed, and the grid joins the block part 1 built.
 - **Review.** After part 2, a review of the package and the app for legibility and efficiency
   (duplicated logic across handlers, the registry-to-form path, the cost of the range
   computations and of the false-positive gate), with refactors that keep every test and the gate
@@ -99,3 +101,8 @@ Date: 2026-12-03 · Status: accepted (builds on 0036)
 - − Sound interval bounds through a matrix inverse are wide for highly correlated predictors, so
   some papers are "not evaluable" rather than checked.
 - − The false-positive gate's runtime grows.
+- The gate's minimum checked share for the six moments groups is calibrated, not the 0.80 default:
+  the share observed in validation run 47190812132 minus 5, rounded down to a multiple of 5
+  (simple 0.95, k2 0.80, k3plus 0.85, moderation with product 0.80, without product 0.60,
+  mediation 0.70). The no-product group sits lowest because without the product term's descriptives
+  fewer numbers are checkable.
