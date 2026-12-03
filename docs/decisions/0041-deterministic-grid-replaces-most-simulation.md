@@ -15,9 +15,14 @@ Date: 2026-12-03 · Status: proposed (amends the validation approach of 0010, 00
 - The engine computes ranges, partly by numerical optimisation. Its worst cases sit at interior
   points and at rounding edges (a value ending in exactly 5 at the last printed digit), not only
   at the ends of the design space. A coarse grid would miss them.
-- The code review found that about 64% of the gate's time goes to `optimize()` in the Student and
-  Welch CI ranges. The engine, not the test harness, should be the bottleneck, and making it faster
-  helps the app too.
+- The code review estimated that about 64% of the gate's time goes to `optimize()` in the Student
+  and Welch CI ranges. The profile (point 1; GitHub run 47179345869, one core per shard, under
+  Rprof) does not support that: `optimize()` takes 3% of the gate. Two thirds (66%) goes to the
+  search for the smallest set of missing numbers (`missing_numbers()` -> `smallest_joint_set()` ->
+  `coverage_level()`), almost half of that in `%in%` alone; the multiple-regression and moderation
+  families take 70% of the gate. The same search takes 40% of the test suite, and one file,
+  `test-engine-ranges.R`, takes 46% of it (suite 416 s under Rprof, target 120 s). The app runs
+  this search on every check, so making it faster helps users too.
 
 ## Decision
 0. **Principle: as decisive as needed, as lean as possible.** A test exists to make a claim
@@ -48,7 +53,8 @@ Date: 2026-12-03 · Status: proposed (amends the validation approach of 0010, 00
    table-driven test over the grid's small core. Tests that repeat the same calculation elsewhere
    are removed. The grid itself runs as a validation script, with its results recorded like the
    others.
-7. **The engine is made faster where profiling points.** The Student and Welch CI ranges come first.
+7. **The engine is made faster where profiling points.** The smallest-missing-set search
+   (`smallest_joint_set()` and `coverage_level()`) comes first; the CI ranges are not a bottleneck.
    Any change to a range computation passes the grid, the known answers and the range-exactness
    check before and after, with identical results within numerical tolerance.
 
