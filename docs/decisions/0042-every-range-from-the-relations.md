@@ -38,9 +38,11 @@ Date: 2026-12-04 · Status: accepted (applies 0039 point 5 to every test; amends
    df_max is the box's exact maximum Welch df (corners plus the closed-form peak the engine already
    derives), and se_min is the box's minimum se, at a corner. Because q decreases in df and se ≥
    se_min, this bound is never above the true minimum. It equals the true minimum when the corner
-   with the smallest se also has the largest df. Otherwise the CI range is only slightly wider.
-   Measured widening for SDs printed to two decimals: 1e-5 to 2e-3, below a CI's printed precision
-   of 5e-3. Wider means silent, never a false flag. No derivative of the t quantile is evaluated.
+   with the smallest se also has the largest df. Otherwise the CI range is wider. Measured by
+   `inst/validation/check-closed-form-ranges.R` (validation run 47237561420): the range equals the
+   old one in 5,546 of 16,200 Welch boxes, and is at most 0.0246 wider (0.0153 in the boxes that
+   contain the minimum). Wider means silent, never a false flag. No derivative of the t quantile
+   is evaluated.
 4. **Implied r: closed-form inversion.** For the paired t-test, sd_diff² = sd1² + sd2² −
    2·r·sd1·sd2 is linear in r. For the correlation CI, tanh(atanh(r) ± z/√(n−3)) inverts
    directly. So the feasible set for r follows from the interval ends of the other inputs, with no
@@ -57,8 +59,8 @@ Date: 2026-12-04 · Status: accepted (applies 0039 point 5 to every test; amends
   the formulas alone.
 - + The t-test checks become several times faster (most of their time is the search), in the app
   and in the gate.
-- − In the rare Welch case where a rounding box contains the minimum, the CI check becomes very
-  slightly less strict (by less than the printed precision). That case is silent rather than
-  flagged.
+- − Where a Welch rounding box does not have its smallest se and largest df at the same corner,
+  the CI check is less strict, by up to 0.0246 on the CI bound in the validation grid. Such a case
+  is silent rather than flagged.
 - 0041 point 7 said "the CI ranges are not a bottleneck". For the gate as a whole that was right
   (3%), but per t-test check the search dominates; this ADR takes it out.

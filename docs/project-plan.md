@@ -44,7 +44,7 @@ Risk to design against: the tool must not become a respectable excuse for not sh
 | Direction | User | Question | Output |
 |---|---|---|---|
 | Share | author who cannot share raw data | "What must I report so others can reproduce this?" | verdict, markdown appendix in four blocks: (a) the APA set; (b) the missing numbers (sufficient − APA) with their values and a reason each; (c) the choices to declare, with the author's answer; (d) the APA numbers that stay not checkable, with reasons — then disclosure check, the author's reason for not sharing (optional, warned when missing), "what is lost" as stated by reprokit (`decisions/0013`, `decisions/0030`) |
-| Check | reader / reviewer | "Do this paper's reported numbers fit together, and how much of them can be checked at all?" | per reported number: verified / coherent / inconsistent / not checkable, a coverage level, and which missing numbers would raise it — with ranges and variants tried (`decisions/0010`) |
+| Check | reader / reviewer | "Do this paper's reported numbers fit together, and how much of them can be checked at all?" | per reported number: verified / coherent / inconsistent / not checkable, a coverage level, and which missing numbers would raise it — with ranges and variants tried (`decisions/0010`). "Verified" never rests on a correlation: a number recomputed through one is at most coherent, and only the raw data verify it (`decisions/0043`) |
 
 The two directions use the same statistics: what the author's appendix reports is exactly the input the reader's check needs.
 
@@ -56,7 +56,7 @@ Whether raw data is "needed" depends on what the reader wants to do, not only on
 |---|---|
 | ✅ APA set suffices | the numbers APA already asks for reproduce the result exactly, directly or through an exact identity at printed precision (simple regression: r = standardized β) |
 | ➕ APA set + additions suffice | the APA set plus named additions reproduce it; the verdict names each addition and why, with its implied range when the APA numbers bound it roughly (paired t: r) |
-| 🔒 Needs the raw data | no finite set of summaries determines the result, **or** the needed summaries are close to the raw data (no real privacy gain, only less information). Diagnostics, reanalysis and fraud detection always need the raw data and are always listed under "what is lost" |
+| 🔒 Needs the raw data | no finite set of summaries determines the result, **or** the needed summaries are close to the raw data (no real privacy gain, only less information). Diagnostics, reanalysis and fraud detection always need the raw data and are always listed under "what is lost". Pearson is here: its result is r, and no summary reproduces a correlation (`decisions/0043`) |
 
 Synthetic data is parked (`decisions/0032`): not a verdict; the advice text may name it as an option outside reprokit. Reviving it needs its own ADR that first tests whether it holds up.
 
@@ -226,7 +226,7 @@ Prior art to cite: statcheck (Nuijten & Epskamp), JATSdecoder `get.stats()` (Bö
 
 | Version | Contents |
 |---|---|
-| v1 (class) | share, check and appendix, each complete, for: χ² independence and goodness of fit; one-sample, independent (Student and Welch) and paired t; Pearson; one-way and factorial between ANOVA; simple, multiple, moderation and simple-mediation regression (`decisions/0013`). Verdict-only (verdict + advice) for everything else: RM ANOVA, logistic/Poisson, SEM, rank tests and Spearman, standalone effect sizes, multilevel and mixed models, GEE. |
+| v1 (class) | share, check and appendix, each complete, for: χ² independence and goodness of fit; one-sample, independent (Student and Welch) and paired t; one-way and factorial between ANOVA; simple, multiple, moderation and simple-mediation regression (`decisions/0013`). Pearson: check only (coherence), verdict needs the raw data, no appendix (`decisions/0043`). Verdict-only (verdict + advice) for everything else: RM ANOVA, logistic/Poisson, SEM, rank tests and Spearman, standalone effect sizes, multilevel and mixed models, GEE. |
 | v2 | synthetic route via synthpop with utility report; linear random-intercept model validated against lme4 (✅ only for large clusters); candidates moved out of v1: RM ANOVA, categorical logistic, SEM (ML), Monte Carlo CI as labelled replacement for the bootstrap CI |
 | Refuse list (summary route) | GLMMs, logistic/Poisson with continuous predictors, robust/cluster SEs and GEE, mixed models with missing time points, nonparametric tests, bootstrap CIs (Monte Carlo replacement only), SEM with FIML/MLR/WLSMV, random slopes until validated |
 
