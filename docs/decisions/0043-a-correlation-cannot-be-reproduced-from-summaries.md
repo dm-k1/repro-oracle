@@ -35,14 +35,20 @@ correlation, and the v1 scope in the plan)
    CI. An appendix could add nothing.
 3. **The Pearson check stays, as coherence only.** `check_reported("pearson", ...)` still checks r,
    t, p and the CI against each other. A reviewer still catches a typo between r and p without
-   the data. They are "coherent" when they agree. None is "verified" (point 5).
+   the data. They are "coherent with the results" when they agree. None is "verified" (point 5).
 4. **Every other test keeps its appendix.** Paired t stays "APA set + additions suffice" (the added
    r). Regression and mediation keep their sufficient sets, which hold the correlation matrix.
    Adding the correlations makes the appendix complete enough for every number to be checked for
    coherence. Coherence is enough for an appendix. Each of these appendices says that the
    correlations are what APA does not ask for, and that summaries cannot stand in for them.
-5. **"Verified" never rests on a correlation.** A number whose recomputation goes through a
-   correlation is at most "coherent", even when it holds against the descriptives.
+5. **Levels: "verified" never rests on a correlation.** "Coherent" is split in two, which gives
+   one ladder for every reported number:
+   - **verified**: recomputed from per-variable summaries only (n, M, SD, counts);
+   - **coherent with the descriptives**: holds against the reported descriptives, but the
+     recomputation goes through a correlation. Its detail says verifying it needs the raw data;
+   - **coherent with the results**: holds only against other reported results (p against t, r
+     against t);
+   - inconsistent, not reproducible, unconfirmed and not checkable stay as they are.
    - Why the line falls here: means and SDs cannot be checked without the raw data either, so the
      criterion is not "checkable or not". A mean or SD describes one variable on its own. A
      correlation describes how two variables vary together, which depends on which values belong
@@ -51,21 +57,22 @@ correlation, and the v1 scope in the plan)
      completely, so "verified" fits it. A correlation carries the pairing, which only the raw data
      hold, and the relationship it describes is often the research question itself. Pearson is
      the extreme case: its result is that pairing.
-   - This covers r itself, the paired t and everything that depends on it (t, p, the CI of the
-     difference, d_z), and in regression and mediation every coefficient, SE, β, R², adjusted R²,
-     F and model p.
-   - Its detail reads: "agrees with the reported descriptives, including the correlation;
-     verifying it needs the raw data". "Coherent" so covers two strengths: holding against the
-     descriptives (with a correlation) and holding against the other results only. The detail and
-     the check's per-layer columns ("from descriptives: holds") keep them apart, so the headline
-     label is the only place the difference is not shown.
-   - Numbers recomputed from n, means, SDs or counts alone stay "verified", such as the mean
-     difference of a paired t. The regression intercept goes through b, so it is "coherent".
-   - The upgrade hint ("which missing numbers would raise it") no longer offers a correlation as a
-     way to "verified". For these numbers it names the raw data.
-   - Result: independent and one-sample t, ANOVA and χ² reach "verified" from summaries alone.
-     Paired t, regression, mediation and Pearson reach "coherent" at most. Giving the correlations
-     brings a reader close, but the highest level needs the raw data.
+   - "Coherent with the descriptives" covers r between conditions and everything that depends on
+     it in a paired t (t, p, the CI of the difference, d_z), and in regression and mediation every
+     coefficient, SE, β, R², adjusted R², F and model p. The regression intercept goes through b,
+     so it is coherent with the descriptives too. Numbers recomputed from n, means, SDs or counts
+     alone stay "verified", such as the mean difference of a paired t.
+   - For Pearson, r is the result, so r, t, p and the CI are at best "coherent with the results".
+   - **A ceiling per check.** Each check prints the highest level the test can reach from
+     summaries, and what lies above it: "Highest level from summaries: verified" (independent and
+     one-sample t, ANOVA, χ²); "Highest level from summaries: coherent with the descriptives.
+     Verifying needs the raw data" (paired t, regression, mediation); "Highest level from
+     summaries: coherent with the results. Verifying needs the raw data" (Pearson). The ceiling is
+     declared by the test's relations, not by the numbers a paper happened to report. Adding r
+     takes a reader one step up; only the raw data reach the top.
+   - The upgrade hint ("which missing numbers would raise it") never offers a correlation as a way
+     to "verified". It can offer one as the way from "coherent with the results" to "coherent with
+     the descriptives". Above that it names the raw data.
 6. **Plan and docs.** The plan's v1 scope moves Pearson from "share, check and appendix" to "check
    only, verdict summaries insufficient". §3 gets Pearson as an example of the third verdict, next
    to rank tests. The coverage table follows from the registry. The README, vignettes and app
@@ -73,7 +80,8 @@ correlation, and the v1 scope in the plan)
 7. **Evidence.** Verdict labels do not change ranges, so the false-positive gate and planted
    errors stay as they are and must still pass (the gate's checked share counts checks that
    can falsify a number, whatever its label). Unit tests pin the Pearson verdict, `appendix()` refusing, and for one
-   case per test which numbers are "verified" and which only "coherent". The appendix round trip
+   case per test which numbers reach which level, and the ceiling line. The gate's mediation
+   criterion that tests for "coherent" tests for the matching new level, no looser. The appendix round trip
    drops Pearson and still expects every printed number verified or coherent.
 
 ## Consequences
@@ -84,5 +92,6 @@ correlation, and the v1 scope in the plan)
 - − Pearson loses its appendix and its share output beyond the verdict. Tests, snapshots, the
   app's share path and the docs that show one change.
 - − One more test sits under `summaries_insufficient`, so the coverage counts change.
-- − Paired t, regression and mediation numbers that were "verified" become "coherent". Snapshots,
-  app texts and the check vignette change with them.
+- − `check_reported()`'s status values change ("coherent" becomes two values), and paired t,
+  regression and mediation numbers that were "verified" become "coherent with the descriptives".
+  Code that reads the statuses, the app, snapshots and the check vignette change with them.
