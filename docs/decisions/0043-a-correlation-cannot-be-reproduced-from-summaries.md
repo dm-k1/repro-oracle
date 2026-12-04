@@ -57,11 +57,17 @@ correlation, and the v1 scope in the plan)
      completely, so "verified" fits it. A correlation carries the pairing, which only the raw data
      hold, and the relationship it describes is often the research question itself. Pearson is
      the extreme case: its result is that pairing.
-   - "Coherent with the descriptives" covers r between conditions and everything that depends on
-     it in a paired t (t, p, the CI of the difference, d_z), and in regression and mediation every
-     coefficient, SE, β, R², adjusted R², F and model p. The regression intercept goes through b,
-     so it is coherent with the descriptives too. Numbers recomputed from n, means, SDs or counts
-     alone stay "verified", such as the mean difference of a paired t.
+   - A number's level comes from the relations that output it. A number that only agrees as an
+     input (n, M, SD or r fed into a relation that holds) is "coherent with the results", as an
+     input was "coherent" before. A correlation is never recomputed, so r itself is at best
+     "coherent with the results" in every test.
+   - When the descriptives are reported, "coherent with the descriptives" covers what a paired t
+     recomputes through r (t, p, the CI of the difference, d_z), and in regression and mediation
+     every coefficient, SE, β, R², adjusted R², F and model p. The regression intercept goes
+     through b, so it is coherent with the descriptives too. Numbers recomputed from n, means, SDs
+     or counts alone stay "verified", such as a paired t's df from n. When a paper does not report
+     the descriptives a relation needs, its numbers stay "coherent with the results"; the ceiling
+     line still shows what the test could reach.
    - For Pearson, r is the result, so r, t, p and the CI are at best "coherent with the results".
    - **A ceiling per check.** Each check prints the highest level the test can reach from
      summaries, and what lies above it: "Highest level from summaries: verified" (independent and
