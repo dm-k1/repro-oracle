@@ -106,3 +106,15 @@ Date: 2026-12-03 · Status: accepted (builds on 0036)
   (simple 0.95, k2 0.80, k3plus 0.85, moderation with product 0.80, without product 0.60,
   mediation 0.70). The no-product group sits lowest because without the product term's descriptives
   fewer numbers are checkable.
+- Point 7 is met (2026-12-04). Every number the appendix prints is used by at least one relation,
+  apart from two declared kinds that are not gaps:
+  - (a) The correlation matrix (`r_all`) and the product term's moments (`xz`) are used element by
+    element. The relations take every mean, SD and pairwise correlation, and the product term is
+    one more variable. The registry counts a matrix as used only when every element is used. The
+    round trip passes the printed means, SDs and correlation matrix to `check_reported()`.
+  - (b) Numbers that cannot be checked from summary statistics stay printed, with a declared reason
+    (`not_checkable`): Pearson's means and SDs, because r, t, p and the CI do not depend on them;
+    and the indirect effect's CI, which is a bootstrap interval that depends on the cases.
+
+  The list of work still to do is empty. A test fails if a printed number is neither used nor
+  declared.
